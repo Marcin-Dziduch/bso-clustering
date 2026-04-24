@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_53be014d764fbc12f7148b6a1fc36ec4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style='position:fixed;bottom:30px;left:30px;z-index:1000;background:white;padding:10px;border:1px solid grey;border-radius:5px'>
+<b>K-Means Clusters</b><br>
+<i style='background:red;width:12px;height:12px;display:inline-block;border-radius:50%'></i> Cluster 0<br>
+<i style='background:orange;width:12px;height:12px;display:inline-block;border-radius:50%'></i> Cluster 1<br>
+<i style='background:green;width:12px;height:12px;display:inline-block;border-radius:50%'></i> Cluster 2<br>
+<i style='background:blue;width:12px;height:12px;display:inline-block;border-radius:50%'></i> Cluster 3
+</div>
+    
+            <div class="folium-map" id="map_53be014d764fbc12f7148b6a1fc36ec4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_53be014d764fbc12f7148b6a1fc36ec4 = L.map(
+                "map_53be014d764fbc12f7148b6a1fc36ec4",
+                {
+                    center: [51.2, 0.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_901f157201f2ebb5b52eade39e631fb5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_901f157201f2ebb5b52eade39e631fb5.addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+            var circle_marker_70b60fac1fa294d86afa4be3408c80e0 = L.circleMarker(
+                [51.263487090909095, 0.37309536363636364],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 33.282, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_ff1467bf6e3ea6ff49e960fe42c1808c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fa13b40df48346900929c9dfcdb00b66 = $(`<div id="html_fa13b40df48346900929c9dfcdb00b66" style="width: 100.0%; height: 100.0%;"><b>Tonbridge and Malling</b><br>Women 50-70: 18,293<br>GPs: 11<br>Pop/Site: 46,564<br>Rural: 38%<br>IMD: 22278<br>K-Means Cluster: 0</div>`)[0];
+                popup_ff1467bf6e3ea6ff49e960fe42c1808c.setContent(html_fa13b40df48346900929c9dfcdb00b66);
+            
+        
+
+        circle_marker_70b60fac1fa294d86afa4be3408c80e0.bindPopup(popup_ff1467bf6e3ea6ff49e960fe42c1808c)
+        ;
+
+        
+    
+    
+            var circle_marker_45d8545fb4e9b5ff743f973d2d4d3c87 = L.circleMarker(
+                [51.311565214285714, 1.0819960714285715],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 31.45, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_049ab963f6cd0642e942750b43a3ba1b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2e2b5177d30ee04807197a1a751c3d75 = $(`<div id="html_2e2b5177d30ee04807197a1a751c3d75" style="width: 100.0%; height: 100.0%;"><b>Canterbury</b><br>Women 50-70: 21,450<br>GPs: 14<br>Pop/Site: 42,900<br>Rural: 15%<br>IMD: 18335<br>K-Means Cluster: 0</div>`)[0];
+                popup_049ab963f6cd0642e942750b43a3ba1b.setContent(html_2e2b5177d30ee04807197a1a751c3d75);
+            
+        
+
+        circle_marker_45d8545fb4e9b5ff743f973d2d4d3c87.bindPopup(popup_049ab963f6cd0642e942750b43a3ba1b)
+        ;
+
+        
+    
+    
+            var circle_marker_7c66afc4e989b7fa5802a1e35b62f604 = L.circleMarker(
+                [51.13252769230769, 0.8443466923076923],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 30.252615384615385, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_f8c9d5cb51ca480c27352c369aef94cb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2501ef7729b339566506911af4f1c692 = $(`<div id="html_2501ef7729b339566506911af4f1c692" style="width: 100.0%; height: 100.0%;"><b>Ashford</b><br>Women 50-70: 18,806<br>GPs: 13<br>Pop/Site: 40,505<br>Rural: 42%<br>IMD: 17320<br>K-Means Cluster: 0</div>`)[0];
+                popup_f8c9d5cb51ca480c27352c369aef94cb.setContent(html_2501ef7729b339566506911af4f1c692);
+            
+        
+
+        circle_marker_7c66afc4e989b7fa5802a1e35b62f604.bindPopup(popup_f8c9d5cb51ca480c27352c369aef94cb)
+        ;
+
+        
+    
+    
+            var circle_marker_3ba09457f21ce6c8962d90bbe711c811 = L.circleMarker(
+                [51.317018999999995, 0.17637424999999998],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 29.920833333333334, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_d4e6c5559d1830aa3168ff4ad4230beb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4731b59d6d8a9870efda2f32da988b86 = $(`<div id="html_4731b59d6d8a9870efda2f32da988b86" style="width: 100.0%; height: 100.0%;"><b>Sevenoaks</b><br>Women 50-70: 17,075<br>GPs: 12<br>Pop/Site: 39,842<br>Rural: 49%<br>IMD: 22377<br>K-Means Cluster: 0</div>`)[0];
+                popup_d4e6c5559d1830aa3168ff4ad4230beb.setContent(html_4731b59d6d8a9870efda2f32da988b86);
+            
+        
+
+        circle_marker_3ba09457f21ce6c8962d90bbe711c811.bindPopup(popup_d4e6c5559d1830aa3168ff4ad4230beb)
+        ;
+
+        
+    
+    
+            var circle_marker_5836d41ce0baa551cef387b15371f70a = L.circleMarker(
+                [51.362330647058826, 1.3913453529411766],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.903764705882352, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_ed0427ba8e0d0dae4cb7bd4880ae1719 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bfa2a3217723e435fc06f286975c4c74 = $(`<div id="html_bfa2a3217723e435fc06f286975c4c74" style="width: 100.0%; height: 100.0%;"><b>Thanet</b><br>Women 50-70: 20,526<br>GPs: 17<br>Pop/Site: 33,808<br>Rural: 4%<br>IMD: 11313<br>K-Means Cluster: 1</div>`)[0];
+                popup_ed0427ba8e0d0dae4cb7bd4880ae1719.setContent(html_bfa2a3217723e435fc06f286975c4c74);
+            
+        
+
+        circle_marker_5836d41ce0baa551cef387b15371f70a.bindPopup(popup_ed0427ba8e0d0dae4cb7bd4880ae1719)
+        ;
+
+        
+    
+    
+            var circle_marker_432539f1e866daf0e1746782e9292a6d = L.circleMarker(
+                [51.187418625, 1.3203834375],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 25.658125, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_fb7acc9229ce2f09b4cc3a5599d232a7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bea1e3d778c3b105901ee14c947309d7 = $(`<div id="html_bea1e3d778c3b105901ee14c947309d7" style="width: 100.0%; height: 100.0%;"><b>Dover</b><br>Women 50-70: 17,895<br>GPs: 16<br>Pop/Site: 31,316<br>Rural: 35%<br>IMD: 15102<br>K-Means Cluster: 1</div>`)[0];
+                popup_fb7acc9229ce2f09b4cc3a5599d232a7.setContent(html_bea1e3d778c3b105901ee14c947309d7);
+            
+        
+
+        circle_marker_432539f1e866daf0e1746782e9292a6d.bindPopup(popup_fb7acc9229ce2f09b4cc3a5599d232a7)
+        ;
+
+        
+    
+    
+            var circle_marker_346cd74297983d3e451a443e2aa0885f = L.circleMarker(
+                [51.4277505, 0.3649030714285714],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.391, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_09fd9a164d0af3e6c262ced7a99e8034 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ee2704c4997cb3e3ff4ac7d6dc64dcbf = $(`<div id="html_ee2704c4997cb3e3ff4ac7d6dc64dcbf" style="width: 100.0%; height: 100.0%;"><b>Gravesham</b><br>Women 50-70: 13,391<br>GPs: 14<br>Pop/Site: 26,782<br>Rural: 18%<br>IMD: 16123<br>K-Means Cluster: 1</div>`)[0];
+                popup_09fd9a164d0af3e6c262ced7a99e8034.setContent(html_ee2704c4997cb3e3ff4ac7d6dc64dcbf);
+            
+        
+
+        circle_marker_346cd74297983d3e451a443e2aa0885f.bindPopup(popup_09fd9a164d0af3e6c262ced7a99e8034)
+        ;
+
+        
+    
+    
+            var circle_marker_4ef5c9e0588a0064f642f7af382a90d7 = L.circleMarker(
+                [51.242192, 0.5431958],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.260800000000003, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_725fe8504bd9e3c5efbe652bcc4991ce = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d3331e7538d2c511b779cf109e1e6dbf = $(`<div id="html_d3331e7538d2c511b779cf109e1e6dbf" style="width: 100.0%; height: 100.0%;"><b>Maidstone</b><br>Women 50-70: 23,680<br>GPs: 25<br>Pop/Site: 26,522<br>Rural: 32%<br>IMD: 19686<br>K-Means Cluster: 1</div>`)[0];
+                popup_725fe8504bd9e3c5efbe652bcc4991ce.setContent(html_d3331e7538d2c511b779cf109e1e6dbf);
+            
+        
+
+        circle_marker_4ef5c9e0588a0064f642f7af382a90d7.bindPopup(popup_725fe8504bd9e3c5efbe652bcc4991ce)
+        ;
+
+        
+    
+    
+            var circle_marker_7cc02ddf3023e62481c432bd9f4b1de1 = L.circleMarker(
+                [51.37315704347826, 0.7797316956521739],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.70104347826087, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_9062dc555649cb441971b1e81e7eb9e1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a1c4a301113a167060c3c3e5193b6458 = $(`<div id="html_a1c4a301113a167060c3c3e5193b6458" style="width: 100.0%; height: 100.0%;"><b>Swale</b><br>Women 50-70: 20,866<br>GPs: 23<br>Pop/Site: 25,402<br>Rural: 28%<br>IMD: 12921<br>K-Means Cluster: 1</div>`)[0];
+                popup_9062dc555649cb441971b1e81e7eb9e1.setContent(html_a1c4a301113a167060c3c3e5193b6458);
+            
+        
+
+        circle_marker_7cc02ddf3023e62481c432bd9f4b1de1.bindPopup(popup_9062dc555649cb441971b1e81e7eb9e1)
+        ;
+
+        
+    
+    
+            var circle_marker_2acadeea7f1bdc8d62c9a29228356d74 = L.circleMarker(
+                [51.434884133333334, 0.23669146666666668],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.412399999999998, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_2d8f12341ca782ad6fb772b544c7c3b9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a2135554a841d99af607c3a627f5b0e4 = $(`<div id="html_a2135554a841d99af607c3a627f5b0e4" style="width: 100.0%; height: 100.0%;"><b>Dartford</b><br>Women 50-70: 13,299<br>GPs: 15<br>Pop/Site: 24,825<br>Rural: 7%<br>IMD: 17433<br>K-Means Cluster: 1</div>`)[0];
+                popup_2d8f12341ca782ad6fb772b544c7c3b9.setContent(html_a2135554a841d99af607c3a627f5b0e4);
+            
+        
+
+        circle_marker_2acadeea7f1bdc8d62c9a29228356d74.bindPopup(popup_2d8f12341ca782ad6fb772b544c7c3b9)
+        ;
+
+        
+    
+    
+            var circle_marker_bc6104aed1ccb746f38fd9e8b2ecd1da = L.circleMarker(
+                [51.070612631578946, 1.0924790526315789],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.269894736842105, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_a6716f0d9cddbff53d2f4d89c5cd7f4b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_669d7f515d2a40d45c02d7a971a9cc9a = $(`<div id="html_669d7f515d2a40d45c02d7a971a9cc9a" style="width: 100.0%; height: 100.0%;"><b>Folkestone and Hythe</b><br>Women 50-70: 16,652<br>GPs: 19<br>Pop/Site: 24,540<br>Rural: 38%<br>IMD: 13539<br>K-Means Cluster: 1</div>`)[0];
+                popup_a6716f0d9cddbff53d2f4d89c5cd7f4b.setContent(html_669d7f515d2a40d45c02d7a971a9cc9a);
+            
+        
+
+        circle_marker_bc6104aed1ccb746f38fd9e8b2ecd1da.bindPopup(popup_a6716f0d9cddbff53d2f4d89c5cd7f4b)
+        ;
+
+        
+    
+    
+            var circle_marker_fa2ca4a7c63c7df959789101c5824872 = L.circleMarker(
+                [51.121611200000004, 0.3602742],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.3582, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_6eb23a58ad387e16fd8fcc8d7ca6f9fb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_48c967b705528ed97276a196b8d87fe8 = $(`<div id="html_48c967b705528ed97276a196b8d87fe8" style="width: 100.0%; height: 100.0%;"><b>Tunbridge Wells</b><br>Women 50-70: 16,226<br>GPs: 20<br>Pop/Site: 22,716<br>Rural: 48%<br>IMD: 23467<br>K-Means Cluster: 1</div>`)[0];
+                popup_6eb23a58ad387e16fd8fcc8d7ca6f9fb.setContent(html_48c967b705528ed97276a196b8d87fe8);
+            
+        
+
+        circle_marker_fa2ca4a7c63c7df959789101c5824872.bindPopup(popup_6eb23a58ad387e16fd8fcc8d7ca6f9fb)
+        ;
+
+        
+    
+    
+            var circle_marker_54d916ca939e5a42227a7df37bc2dfe9 = L.circleMarker(
+                [51.37827537735849, 0.5397918867924528],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.282528301886792, "stroke": true, "weight": 3}
+            ).addTo(map_53be014d764fbc12f7148b6a1fc36ec4);
+        
+    
+        var popup_53be6d2452fac4825a6aa4e6d4d2a4eb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_96cff59218df8cdeb0bf47fb508c8ac8 = $(`<div id="html_96cff59218df8cdeb0bf47fb508c8ac8" style="width: 100.0%; height: 100.0%;"><b>Medway</b><br>Women 50-70: 35,141<br>GPs: 53<br>Pop/Site: 18,565<br>Rural: 12%<br>IMD: 14444<br>K-Means Cluster: 1</div>`)[0];
+                popup_53be6d2452fac4825a6aa4e6d4d2a4eb.setContent(html_96cff59218df8cdeb0bf47fb508c8ac8);
+            
+        
+
+        circle_marker_54d916ca939e5a42227a7df37bc2dfe9.bindPopup(popup_53be6d2452fac4825a6aa4e6d4d2a4eb)
+        ;
+
+        
+    
+</script>
+</html>

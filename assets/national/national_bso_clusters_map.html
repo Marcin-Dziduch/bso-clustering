@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_303510153e42ac421f6f8cb0627b7eea {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style='position:fixed;bottom:30px;left:30px;z-index:1000;background:white;padding:10px;border:2px solid grey;border-radius:8px'>
+<b>BSO Clusters (K-Means k=4)</b><br><br>
+<i style='background:#d62728;width:12px;height:12px;display:inline-block;border-radius:50%'></i> 🔴 Critical (High Ratio)<br>
+<i style='background:#ff7f0e;width:12px;height:12px;display:inline-block;border-radius:50%'></i> 🟠 High Risk<br>
+<i style='background:#ffbb78;width:12px;height:12px;display:inline-block;border-radius:50%'></i> 🟡 Moderate<br>
+<i style='background:#2ca02c;width:12px;height:12px;display:inline-block;border-radius:50%'></i> 🟢 Well-served<br>
+<br><i>Circle size = people-per-site ratio</i>
+</div>
+    
+            <div class="folium-map" id="map_303510153e42ac421f6f8cb0627b7eea" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_303510153e42ac421f6f8cb0627b7eea = L.map(
+                "map_303510153e42ac421f6f8cb0627b7eea",
+                {
+                    center: [52.5, -1.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1be4b748eef7914380636c3349569004 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1be4b748eef7914380636c3349569004.addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+            var circle_marker_9269f10e9a024e5fbeb5f552d094fff6 = L.circleMarker(
+                [52.867857849557524, -1.5450277079646018],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 35.294799999999995, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_cbe8eda67e818daddfbf8dadddc80524 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_50e803852e90ea301261df3c81c82877 = $(`<div id="html_50e803852e90ea301261df3c81c82877" style="width: 100.0%; height: 100.0%;">     <b>Derby (S. Derbys)</b><br>     Code: CDS<br>     Pop/Site: 151,474<br>     Cluster: 🔴 Critical (Very High Ratio)     </div>`)[0];
+                popup_cbe8eda67e818daddfbf8dadddc80524.setContent(html_50e803852e90ea301261df3c81c82877);
+            
+        
+
+        circle_marker_9269f10e9a024e5fbeb5f552d094fff6.bindPopup(popup_cbe8eda67e818daddfbf8dadddc80524)
+        ;
+
+        
+    
+    
+            var circle_marker_0e95e52ef72ae8af71828c2223737126 = L.circleMarker(
+                [53.38286302298851, -1.465509103448276],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d62728", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.239, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_b699749ca407f445ff34628bf31b2e21 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_cc660bd779576e38588c6bba86ef626c = $(`<div id="html_cc660bd779576e38588c6bba86ef626c" style="width: 100.0%; height: 100.0%;">     <b>Sheffield</b><br>     Code: CSH<br>     Pop/Site: 66,195<br>     Cluster: 🔴 Critical (Very High Ratio)     </div>`)[0];
+                popup_b699749ca407f445ff34628bf31b2e21.setContent(html_cc660bd779576e38588c6bba86ef626c);
+            
+        
+
+        circle_marker_0e95e52ef72ae8af71828c2223737126.bindPopup(popup_b699749ca407f445ff34628bf31b2e21)
+        ;
+
+        
+    
+    
+            var circle_marker_0f613d1002e25bc35f28c80256a95f91 = L.circleMarker(
+                [53.13269905405406, -1.2078134054054055],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.8218, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_8b18fc66c323ef35de83fee2d6ae44db = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_62c1d43bdf048f8418a49a9be189d42f = $(`<div id="html_62c1d43bdf048f8418a49a9be189d42f" style="width: 100.0%; height: 100.0%;">     <b>Mansfield (N. Notts)</b><br>     Code: CNN<br>     Pop/Site: 64,109<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_8b18fc66c323ef35de83fee2d6ae44db.setContent(html_62c1d43bdf048f8418a49a9be189d42f);
+            
+        
+
+        circle_marker_0f613d1002e25bc35f28c80256a95f91.bindPopup(popup_8b18fc66c323ef35de83fee2d6ae44db)
+        ;
+
+        
+    
+    
+            var circle_marker_5d7eb7bd395e93afea2f00eca33d39ed = L.circleMarker(
+                [51.550798826771654, -0.055452354330708664],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.4804, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_9e8ccd5b2d3db12094ce423334a90fb0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_28cedb334f48adc421a0a037fa1e1d1d = $(`<div id="html_28cedb334f48adc421a0a037fa1e1d1d" style="width: 100.0%; height: 100.0%;">     <b>Central & East London</b><br>     Code: FLO<br>     Pop/Site: 47,402<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_9e8ccd5b2d3db12094ce423334a90fb0.setContent(html_28cedb334f48adc421a0a037fa1e1d1d);
+            
+        
+
+        circle_marker_5d7eb7bd395e93afea2f00eca33d39ed.bindPopup(popup_9e8ccd5b2d3db12094ce423334a90fb0)
+        ;
+
+        
+    
+    
+            var circle_marker_db94d6b74c8880e99138ec7a7ce56d4d = L.circleMarker(
+                [51.509040096345515, -0.29947671760797345],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.036066666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_e390ef5a41388a8f84d1771571716d98 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0821cbc0d89e2226189d1c99bcc9c7cd = $(`<div id="html_0821cbc0d89e2226189d1c99bcc9c7cd" style="width: 100.0%; height: 100.0%;">     <b>West of London</b><br>     Code: ECX<br>     Pop/Site: 40,180<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_e390ef5a41388a8f84d1771571716d98.setContent(html_0821cbc0d89e2226189d1c99bcc9c7cd);
+            
+        
+
+        circle_marker_db94d6b74c8880e99138ec7a7ce56d4d.bindPopup(popup_e390ef5a41388a8f84d1771571716d98)
+        ;
+
+        
+    
+    
+            var circle_marker_d6e8fa53c7cf346a8d262a96b400e7cb = L.circleMarker(
+                [54.682214869565215, -3.1489747826086956],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.8904, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_03deb43445b943b73e4d7a563eaec71e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f183b51c97b06561bfd43c209c3df4b3 = $(`<div id="html_f183b51c97b06561bfd43c209c3df4b3" style="width: 100.0%; height: 100.0%;">     <b>North Cumbria</b><br>     Code: AWC<br>     Pop/Site: 39,452<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_03deb43445b943b73e4d7a563eaec71e.setContent(html_f183b51c97b06561bfd43c209c3df4b3);
+            
+        
+
+        circle_marker_d6e8fa53c7cf346a8d262a96b400e7cb.bindPopup(popup_03deb43445b943b73e4d7a563eaec71e)
+        ;
+
+        
+    
+    
+            var circle_marker_7a3c11dea12961b04ce6062822edc173 = L.circleMarker(
+                [53.42920239393939, -1.3174495757575757],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.3478, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_9a1a2e87526a344dc43ce3a16cd982fe = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_56e867b7e31d5a97e04776f037259d90 = $(`<div id="html_56e867b7e31d5a97e04776f037259d90" style="width: 100.0%; height: 100.0%;">     <b>Rotherham</b><br>     Code: CRO<br>     Pop/Site: 36,739<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_9a1a2e87526a344dc43ce3a16cd982fe.setContent(html_56e867b7e31d5a97e04776f037259d90);
+            
+        
+
+        circle_marker_7a3c11dea12961b04ce6062822edc173.bindPopup(popup_9a1a2e87526a344dc43ce3a16cd982fe)
+        ;
+
+        
+    
+    
+            var circle_marker_c9cba7435dca03291c11f126f7e00de7 = L.circleMarker(
+                [53.551627789473685, -1.4386592105263158],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.067, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_1e5931931aea0325b2c8cceb613113b3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4fd6f58d90aead616babb56c46a13550 = $(`<div id="html_4fd6f58d90aead616babb56c46a13550" style="width: 100.0%; height: 100.0%;">     <b>Barnsley</b><br>     Code: CBA<br>     Pop/Site: 35,335<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_1e5931931aea0325b2c8cceb613113b3.setContent(html_4fd6f58d90aead616babb56c46a13550);
+            
+        
+
+        circle_marker_c9cba7435dca03291c11f126f7e00de7.bindPopup(popup_1e5931931aea0325b2c8cceb613113b3)
+        ;
+
+        
+    
+    
+            var circle_marker_459cc54e8c63bf43f4a552814e812429 = L.circleMarker(
+                [51.40470400956938, -0.18550355502392346],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.702971428571429, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_da4b2e9287aec845cfdf27014089f955 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6ed2ca41b5abf9adb8b7e5ff36d7ae29 = $(`<div id="html_6ed2ca41b5abf9adb8b7e5ff36d7ae29" style="width: 100.0%; height: 100.0%;">     <b>South West London</b><br>     Code: HWA<br>     Pop/Site: 33,515<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_da4b2e9287aec845cfdf27014089f955.setContent(html_6ed2ca41b5abf9adb8b7e5ff36d7ae29);
+            
+        
+
+        circle_marker_459cc54e8c63bf43f4a552814e812429.bindPopup(popup_da4b2e9287aec845cfdf27014089f955)
+        ;
+
+        
+    
+    
+            var circle_marker_9e386255b9f0e3111b85cca55dc76fc5 = L.circleMarker(
+                [53.323396325301196, -2.9951344096385544],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.626066666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fff7253667f24b1c7889082db68de94c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_219f59773de3c5168f08e74e54ac222e = $(`<div id="html_219f59773de3c5168f08e74e54ac222e" style="width: 100.0%; height: 100.0%;">     <b>Wirral</b><br>     Code: NWI<br>     Pop/Site: 33,130<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_fff7253667f24b1c7889082db68de94c.setContent(html_219f59773de3c5168f08e74e54ac222e);
+            
+        
+
+        circle_marker_9e386255b9f0e3111b85cca55dc76fc5.bindPopup(popup_fff7253667f24b1c7889082db68de94c)
+        ;
+
+        
+    
+    
+            var circle_marker_65569cd127711e597861ebdce868a08f = L.circleMarker(
+                [53.48988594642857, -1.1009119642857141],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.1003, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_c714a7008eb303e5d4f8d76f56b7c847 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_591da8b3526ae0ad56c8e165e81652dd = $(`<div id="html_591da8b3526ae0ad56c8e165e81652dd" style="width: 100.0%; height: 100.0%;">     <b>Doncaster & Bassetlaw</b><br>     Code: CDO<br>     Pop/Site: 30,502<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_c714a7008eb303e5d4f8d76f56b7c847.setContent(html_591da8b3526ae0ad56c8e165e81652dd);
+            
+        
+
+        circle_marker_65569cd127711e597861ebdce868a08f.bindPopup(popup_c714a7008eb303e5d4f8d76f56b7c847)
+        ;
+
+        
+    
+    
+            var circle_marker_bed9759d1f7b2886ebb8b917ac297011 = L.circleMarker(
+                [51.60279318707483, -0.21462292176870748],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.097644444444445, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_7d263e7829be45211220947dded5063a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ff563fed7680281ccbb2aa68f2df585b = $(`<div id="html_ff563fed7680281ccbb2aa68f2df585b" style="width: 100.0%; height: 100.0%;">     <b>North London</b><br>     Code: EBA<br>     Pop/Site: 30,488<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_7d263e7829be45211220947dded5063a.setContent(html_ff563fed7680281ccbb2aa68f2df585b);
+            
+        
+
+        circle_marker_bed9759d1f7b2886ebb8b917ac297011.bindPopup(popup_7d263e7829be45211220947dded5063a)
+        ;
+
+        
+    
+    
+            var circle_marker_e58def2933add19f413348455aaa5f99 = L.circleMarker(
+                [51.451342239999995, -0.009428948],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.957685714285713, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_52ee43d06db92c13ade8ca6eafce1eb3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_86abfe8d5d24e3530d32565c0f1802e2 = $(`<div id="html_86abfe8d5d24e3530d32565c0f1802e2" style="width: 100.0%; height: 100.0%;">     <b>South East London (Kings)</b><br>     Code: GCA<br>     Pop/Site: 29,788<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_52ee43d06db92c13ade8ca6eafce1eb3.setContent(html_86abfe8d5d24e3530d32565c0f1802e2);
+            
+        
+
+        circle_marker_e58def2933add19f413348455aaa5f99.bindPopup(popup_52ee43d06db92c13ade8ca6eafce1eb3)
+        ;
+
+        
+    
+    
+            var circle_marker_283deaa461ca50dac06a339538a2892d = L.circleMarker(
+                [51.48026946666666, -0.6601195666666667],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.63168, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_c53ff13389bfdae00675dfc44c4be655 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7c5c9a8ac0ef4f44cc970f29a31b5538 = $(`<div id="html_7c5c9a8ac0ef4f44cc970f29a31b5538" style="width: 100.0%; height: 100.0%;">     <b>Windsor (E. Berkshire)</b><br>     Code: KWI<br>     Pop/Site: 28,158<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_c53ff13389bfdae00675dfc44c4be655.setContent(html_7c5c9a8ac0ef4f44cc970f29a31b5538);
+            
+        
+
+        circle_marker_283deaa461ca50dac06a339538a2892d.bindPopup(popup_c53ff13389bfdae00675dfc44c4be655)
+        ;
+
+        
+    
+    
+            var circle_marker_4b9ae042365d00a0731445cd9368b61b = L.circleMarker(
+                [51.289354436507935, 0.6899535436507936],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.628888888888888, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_4d9b6f5154cc227d76f6eb6aa3dc50af = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6b0883d18a417fb607de360e0314e6e8 = $(`<div id="html_6b0883d18a417fb607de360e0314e6e8" style="width: 100.0%; height: 100.0%;">     <b>Kent</b><br>     Code: GCT<br>     Pop/Site: 28,144<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_4d9b6f5154cc227d76f6eb6aa3dc50af.setContent(html_6b0883d18a417fb607de360e0314e6e8);
+            
+        
+
+        circle_marker_4b9ae042365d00a0731445cd9368b61b.bindPopup(popup_4d9b6f5154cc227d76f6eb6aa3dc50af)
+        ;
+
+        
+    
+    
+            var circle_marker_61111e393fa38489c53d2c8d8cc59fc3 = L.circleMarker(
+                [54.60271839552239, -1.3335609179104477],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.497399999999999, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_f71926ee64e24c4b6fb1f5f189f2b3f0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_43f7ad4b73ca1e9ca19e07273875f435 = $(`<div id="html_43f7ad4b73ca1e9ca19e07273875f435" style="width: 100.0%; height: 100.0%;">     <b>North Tees</b><br>     Code: ANT<br>     Pop/Site: 27,487<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_f71926ee64e24c4b6fb1f5f189f2b3f0.setContent(html_43f7ad4b73ca1e9ca19e07273875f435);
+            
+        
+
+        circle_marker_61111e393fa38489c53d2c8d8cc59fc3.bindPopup(popup_f71926ee64e24c4b6fb1f5f189f2b3f0)
+        ;
+
+        
+    
+    
+            var circle_marker_32a1d02a7d62d3a1f6f06d0115105caf = L.circleMarker(
+                [52.434928172839506, -1.9135569135802468],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.416057142857143, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_85471eb31228dd3c7ce63131a7ce2488 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_10bd438652a18fa966558afdf2e7b40a = $(`<div id="html_10bd438652a18fa966558afdf2e7b40a" style="width: 100.0%; height: 100.0%;">     <b>South Birmingham</b><br>     Code: MBS<br>     Pop/Site: 27,080<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_85471eb31228dd3c7ce63131a7ce2488.setContent(html_10bd438652a18fa966558afdf2e7b40a);
+            
+        
+
+        circle_marker_32a1d02a7d62d3a1f6f06d0115105caf.bindPopup(popup_85471eb31228dd3c7ce63131a7ce2488)
+        ;
+
+        
+    
+    
+            var circle_marker_4340c0fc93391740a4d6a41aa682c429 = L.circleMarker(
+                [53.5843550420168, -2.3150718907563026],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.01585, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_69e5254b6358f19aaae7a65ebbbd920b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bb2e93b2f7fb44c6c7f98e691ca89493 = $(`<div id="html_bb2e93b2f7fb44c6c7f98e691ca89493" style="width: 100.0%; height: 100.0%;">     <b>Bolton</b><br>     Code: PBO<br>     Pop/Site: 25,079<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_69e5254b6358f19aaae7a65ebbbd920b.setContent(html_bb2e93b2f7fb44c6c7f98e691ca89493);
+            
+        
+
+        circle_marker_4340c0fc93391740a4d6a41aa682c429.bindPopup(popup_69e5254b6358f19aaae7a65ebbbd920b)
+        ;
+
+        
+    
+    
+            var circle_marker_5c2d4b92e45267770500d9606dd1c498 = L.circleMarker(
+                [52.39698345882353, -1.553053994117647],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.006446153846154, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_f21ce1019340673137fec56610492e87 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b0e0132e4eecc5b77bcc0fec6933b06f = $(`<div id="html_b0e0132e4eecc5b77bcc0fec6933b06f" style="width: 100.0%; height: 100.0%;">     <b>Warwickshire, Solihull & Coventry</b><br>     Code: MCO<br>     Pop/Site: 25,032<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_f21ce1019340673137fec56610492e87.setContent(html_b0e0132e4eecc5b77bcc0fec6933b06f);
+            
+        
+
+        circle_marker_5c2d4b92e45267770500d9606dd1c498.bindPopup(popup_f21ce1019340673137fec56610492e87)
+        ;
+
+        
+    
+    
+            var circle_marker_039f85ec9cb7ca6345963898db58df99 = L.circleMarker(
+                [50.690206333333336, -1.238382],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.648, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fa9c68967cdaa0de90f647b9e98bb5e2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d34286134365a9bef5786854fd44b6fc = $(`<div id="html_d34286134365a9bef5786854fd44b6fc" style="width: 100.0%; height: 100.0%;">     <b>Isle of Wight</b><br>     Code: JIW<br>     Pop/Site: 23,240<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_fa9c68967cdaa0de90f647b9e98bb5e2.setContent(html_d34286134365a9bef5786854fd44b6fc);
+            
+        
+
+        circle_marker_039f85ec9cb7ca6345963898db58df99.bindPopup(popup_fa9c68967cdaa0de90f647b9e98bb5e2)
+        ;
+
+        
+    
+    
+            var circle_marker_d1c3e08c38a9e814eb82e56a558aa0c7 = L.circleMarker(
+                [51.54717479844962, 0.536941472868217],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.6461, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_6cec0e92a68d2a341d16ccd391793eeb = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c475e9c36d6c4e721c09f53d8c5c2e8f = $(`<div id="html_c475e9c36d6c4e721c09f53d8c5c2e8f" style="width: 100.0%; height: 100.0%;">     <b>Southend (S. Essex)</b><br>     Code: FSO<br>     Pop/Site: 23,230<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_6cec0e92a68d2a341d16ccd391793eeb.setContent(html_c475e9c36d6c4e721c09f53d8c5c2e8f);
+            
+        
+
+        circle_marker_d1c3e08c38a9e814eb82e56a558aa0c7.bindPopup(popup_6cec0e92a68d2a341d16ccd391793eeb)
+        ;
+
+        
+    
+    
+            var circle_marker_575197e8ccb631522bada3d9e65e2971 = L.circleMarker(
+                [54.90728232352941, -1.5067961911764707],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.43651111111111, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_0480804c167bf2473ff8cda7306851d4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a7e17d0f09814a3057155b5750e62498 = $(`<div id="html_a7e17d0f09814a3057155b5750e62498" style="width: 100.0%; height: 100.0%;">     <b>Gateshead</b><br>     Code: AGA<br>     Pop/Site: 22,183<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_0480804c167bf2473ff8cda7306851d4.setContent(html_a7e17d0f09814a3057155b5750e62498);
+            
+        
+
+        circle_marker_575197e8ccb631522bada3d9e65e2971.bindPopup(popup_0480804c167bf2473ff8cda7306851d4)
+        ;
+
+        
+    
+    
+            var circle_marker_4e8c4244199d5fe3fd112b7c394c9e12 = L.circleMarker(
+                [51.565550746268656, 0.13314445522388058],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ff7f0e", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.941066666666666, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_a68a51f4029df51dc97a0bcd056d3908 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4131596d70a893573c3cc4a862dc082 = $(`<div id="html_a4131596d70a893573c3cc4a862dc082" style="width: 100.0%; height: 100.0%;">     <b>Outer North East London</b><br>     Code: FBH<br>     Pop/Site: 19,705<br>     Cluster: 🟠 High Risk (High Ratio)     </div>`)[0];
+                popup_a68a51f4029df51dc97a0bcd056d3908.setContent(html_a4131596d70a893573c3cc4a862dc082);
+            
+        
+
+        circle_marker_4e8c4244199d5fe3fd112b7c394c9e12.bindPopup(popup_a68a51f4029df51dc97a0bcd056d3908)
+        ;
+
+        
+    
+    
+            var circle_marker_1e19e1b21cce5f6082fd8f9b805125b8 = L.circleMarker(
+                [53.29188356310679, -2.2674315436893204],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.78905, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_22eb512433ec7150e904acf43e624074 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_46b03ed0550417a8ee289e2d89a8eb1c = $(`<div id="html_46b03ed0550417a8ee289e2d89a8eb1c" style="width: 100.0%; height: 100.0%;">     <b>East Cheshire and Stockport</b><br>     Code: NMA<br>     Pop/Site: 18,945<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_22eb512433ec7150e904acf43e624074.setContent(html_46b03ed0550417a8ee289e2d89a8eb1c);
+            
+        
+
+        circle_marker_1e19e1b21cce5f6082fd8f9b805125b8.bindPopup(popup_22eb512433ec7150e904acf43e624074)
+        ;
+
+        
+    
+    
+            var circle_marker_280f78eb722ecf4fb8562e5ee4cd402a = L.circleMarker(
+                [51.82177633333333, -2.1975971034482757],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.749542857142856, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_b7f0a3f9886ed0796d68e646f1dfb94a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_49c20527a6ae9ff19d05946a70de784e = $(`<div id="html_49c20527a6ae9ff19d05946a70de784e" style="width: 100.0%; height: 100.0%;">     <b>Gloucestershire</b><br>     Code: LGL<br>     Pop/Site: 18,748<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_b7f0a3f9886ed0796d68e646f1dfb94a.setContent(html_49c20527a6ae9ff19d05946a70de784e);
+            
+        
+
+        circle_marker_280f78eb722ecf4fb8562e5ee4cd402a.bindPopup(popup_b7f0a3f9886ed0796d68e646f1dfb94a)
+        ;
+
+        
+    
+    
+            var circle_marker_0c136864885b1cdb21e738b14381c604 = L.circleMarker(
+                [53.40738537362637, -2.6766257582417583],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.707650000000001, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_3388401459790eb310b28afd70860acf = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_50ff376020f3bb997de0bc0ecff6dd89 = $(`<div id="html_50ff376020f3bb997de0bc0ecff6dd89" style="width: 100.0%; height: 100.0%;">     <b>Warrington, Halton, St Helens & Knowsley</b><br>     Code: NWA<br>     Pop/Site: 18,538<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_3388401459790eb310b28afd70860acf.setContent(html_50ff376020f3bb997de0bc0ecff6dd89);
+            
+        
+
+        circle_marker_0c136864885b1cdb21e738b14381c604.bindPopup(popup_3388401459790eb310b28afd70860acf)
+        ;
+
+        
+    
+    
+            var circle_marker_08749c8f8e787c248339d405b4f6ce8d = L.circleMarker(
+                [52.37706874285714, -0.6534359999999999],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.6639, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fd7da34258cd7bcb4a779ada3282bf36 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3937c4d4cfab4ebd46562192b0f6986e = $(`<div id="html_3937c4d4cfab4ebd46562192b0f6986e" style="width: 100.0%; height: 100.0%;">     <b>Kettering</b><br>     Code: KKE<br>     Pop/Site: 18,320<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_fd7da34258cd7bcb4a779ada3282bf36.setContent(html_3937c4d4cfab4ebd46562192b0f6986e);
+            
+        
+
+        circle_marker_08749c8f8e787c248339d405b4f6ce8d.bindPopup(popup_fd7da34258cd7bcb4a779ada3282bf36)
+        ;
+
+        
+    
+    
+            var circle_marker_ae780af1865b86a12394ced3bd7728d2 = L.circleMarker(
+                [54.003499795918366, -2.9432722585034012],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.616114285714286, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_ae332128ba86c8fad8107b2ea8ab66e6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f0d1e7753e38b88393e3146199f6c1f5 = $(`<div id="html_f0d1e7753e38b88393e3146199f6c1f5" style="width: 100.0%; height: 100.0%;">     <b>North Lancashire & South Cumbria</b><br>     Code: PLN<br>     Pop/Site: 18,081<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_ae332128ba86c8fad8107b2ea8ab66e6.setContent(html_f0d1e7753e38b88393e3146199f6c1f5);
+            
+        
+
+        circle_marker_ae780af1865b86a12394ced3bd7728d2.bindPopup(popup_ae332128ba86c8fad8107b2ea8ab66e6)
+        ;
+
+        
+    
+    
+            var circle_marker_386447c51bd0785a1859f990d9cafe81 = L.circleMarker(
+                [50.945138948717954, -1.545860435897436],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.3832, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_bfb402d16295198a1057dda081925a82 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bfca198abfb8db4ff32d623856ac8997 = $(`<div id="html_bfca198abfb8db4ff32d623856ac8997" style="width: 100.0%; height: 100.0%;">     <b>Southampton & Salisbury</b><br>     Code: JSO<br>     Pop/Site: 16,916<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_bfb402d16295198a1057dda081925a82.setContent(html_bfca198abfb8db4ff32d623856ac8997);
+            
+        
+
+        circle_marker_386447c51bd0785a1859f990d9cafe81.bindPopup(popup_bfb402d16295198a1057dda081925a82)
+        ;
+
+        
+    
+    
+            var circle_marker_522d688c97c15a2438070f78e6a8f16f = L.circleMarker(
+                [51.427683179104484, -2.576328485074627],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.241214285714285, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_9a47a6fa5b44c0fb8e4c865bade07841 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3ee8123409953cd69d1d4a9184159e86 = $(`<div id="html_3ee8123409953cd69d1d4a9184159e86" style="width: 100.0%; height: 100.0%;">     <b>Avon</b><br>     Code: LAV<br>     Pop/Site: 16,206<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_9a47a6fa5b44c0fb8e4c865bade07841.setContent(html_3ee8123409953cd69d1d4a9184159e86);
+            
+        
+
+        circle_marker_522d688c97c15a2438070f78e6a8f16f.bindPopup(popup_9a47a6fa5b44c0fb8e4c865bade07841)
+        ;
+
+        
+    
+    
+            var circle_marker_2aa2278a2dabdf88d54f7cf0a92233e3 = L.circleMarker(
+                [50.86382666086956, 0.15429386956521737],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.995525000000001, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_727ae892df432f5f8f0498b916a86c7a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c68c6db0385aa5f876016bfd6e83438a = $(`<div id="html_c68c6db0385aa5f876016bfd6e83438a" style="width: 100.0%; height: 100.0%;">     <b>East Sussex, Brighton & Hove</b><br>     Code: GBR<br>     Pop/Site: 14,978<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_727ae892df432f5f8f0498b916a86c7a.setContent(html_c68c6db0385aa5f876016bfd6e83438a);
+            
+        
+
+        circle_marker_2aa2278a2dabdf88d54f7cf0a92233e3.bindPopup(popup_727ae892df432f5f8f0498b916a86c7a)
+        ;
+
+        
+    
+    
+            var circle_marker_5ea45c4201953dbc373bbdabe98d08f5 = L.circleMarker(
+                [52.9733633559322, -1.1456561779661019],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.9482888888888885, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_50c3159afe2201f06b5489d8812f3ff5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5e208d01e2a7c87ec6d81db1ddebb1ec = $(`<div id="html_5e208d01e2a7c87ec6d81db1ddebb1ec" style="width: 100.0%; height: 100.0%;">     <b>Nottingham</b><br>     Code: CNO<br>     Pop/Site: 14,741<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_50c3159afe2201f06b5489d8812f3ff5.setContent(html_5e208d01e2a7c87ec6d81db1ddebb1ec);
+            
+        
+
+        circle_marker_5ea45c4201953dbc373bbdabe98d08f5.bindPopup(popup_50c3159afe2201f06b5489d8812f3ff5)
+        ;
+
+        
+    
+    
+            var circle_marker_816dfb073a6fd244698c41af5f9ac5d0 = L.circleMarker(
+                [52.57834548120301, -2.0912686015037596],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.90885, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_116fc784cbcfe5b1945baff0d8490970 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1ef678fe6d0258922546c31d6149292e = $(`<div id="html_1ef678fe6d0258922546c31d6149292e" style="width: 100.0%; height: 100.0%;">     <b>Dudley & Wolverhampton</b><br>     Code: MDU<br>     Pop/Site: 14,544<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_116fc784cbcfe5b1945baff0d8490970.setContent(html_1ef678fe6d0258922546c31d6149292e);
+            
+        
+
+        circle_marker_816dfb073a6fd244698c41af5f9ac5d0.bindPopup(popup_116fc784cbcfe5b1945baff0d8490970)
+        ;
+
+        
+    
+    
+            var circle_marker_6776d63702f092c234e725ab58b5a9d6 = L.circleMarker(
+                [53.75863788717948, -1.806753276923077],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.648063157894736, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_991a48b0c348cd2dd040b2b2d80a9a14 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ec432f7da6704895df64ff8106690004 = $(`<div id="html_ec432f7da6704895df64ff8106690004" style="width: 100.0%; height: 100.0%;">     <b>Pennine</b><br>     Code: BHU<br>     Pop/Site: 13,240<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_991a48b0c348cd2dd040b2b2d80a9a14.setContent(html_ec432f7da6704895df64ff8106690004);
+            
+        
+
+        circle_marker_6776d63702f092c234e725ab58b5a9d6.bindPopup(popup_991a48b0c348cd2dd040b2b2d80a9a14)
+        ;
+
+        
+    
+    
+            var circle_marker_d316360edb15612aa8c447395218a542 = L.circleMarker(
+                [55.049186752000004, -1.683918296],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.562611111111112, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_69415cbbadb0f7f84731c1439c790233 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_721fb4f40e3cb95a4b7a7ecda65411e6 = $(`<div id="html_721fb4f40e3cb95a4b7a7ecda65411e6" style="width: 100.0%; height: 100.0%;">     <b>Newcastle</b><br>     Code: ANE<br>     Pop/Site: 12,813<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_69415cbbadb0f7f84731c1439c790233.setContent(html_721fb4f40e3cb95a4b7a7ecda65411e6);
+            
+        
+
+        circle_marker_d316360edb15612aa8c447395218a542.bindPopup(popup_69415cbbadb0f7f84731c1439c790233)
+        ;
+
+        
+    
+    
+            var circle_marker_5732c1a2a4ea21f79ae2e5a022296e00 = L.circleMarker(
+                [50.929899701149424, -0.3849755057471264],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.5595, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_2fa63574da0b2cffa4d5dfc9c8fca829 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_05823972c3f77832918f8c326c467406 = $(`<div id="html_05823972c3f77832918f8c326c467406" style="width: 100.0%; height: 100.0%;">     <b>West Sussex</b><br>     Code: HWO<br>     Pop/Site: 12,798<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_2fa63574da0b2cffa4d5dfc9c8fca829.setContent(html_05823972c3f77832918f8c326c467406);
+            
+        
+
+        circle_marker_5732c1a2a4ea21f79ae2e5a022296e00.bindPopup(popup_2fa63574da0b2cffa4d5dfc9c8fca829)
+        ;
+
+        
+    
+    
+            var circle_marker_d421c3d84d6b70ed49bcd1319fd74491 = L.circleMarker(
+                [52.27058884615385, 0.020263184615384615],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.4739, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_bdd0c43ae9b9a40363344fa5628bcccb = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3be8945229e39174d71712313a39c172 = $(`<div id="html_3be8945229e39174d71712313a39c172" style="width: 100.0%; height: 100.0%;">     <b>Cambridge</b><br>     Code: DCB<br>     Pop/Site: 12,370<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_bdd0c43ae9b9a40363344fa5628bcccb.setContent(html_3be8945229e39174d71712313a39c172);
+            
+        
+
+        circle_marker_d421c3d84d6b70ed49bcd1319fd74491.bindPopup(popup_bdd0c43ae9b9a40363344fa5628bcccb)
+        ;
+
+        
+    
+    
+            var circle_marker_d2561a869fd6b716fab07c4eda47aac5 = L.circleMarker(
+                [50.8422861875, -1.0869070625],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3430181818181826, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_418003edb2aea21a891718af68d383e4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1bcf6444ce416718dda0023d2148240d = $(`<div id="html_1bcf6444ce416718dda0023d2148240d" style="width: 100.0%; height: 100.0%;">     <b>Portsmouth</b><br>     Code: JPO<br>     Pop/Site: 11,715<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_418003edb2aea21a891718af68d383e4.setContent(html_1bcf6444ce416718dda0023d2148240d);
+            
+        
+
+        circle_marker_d2561a869fd6b716fab07c4eda47aac5.bindPopup(popup_418003edb2aea21a891718af68d383e4)
+        ;
+
+        
+    
+    
+            var circle_marker_d3f47d0063a2a09d19fad8b31f24c5d6 = L.circleMarker(
+                [52.035420566666666, -0.7503852],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.329066666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_9a4f0ed0c6ceb1d18c8c2e8d74b4d61e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c9c539f9cd5b429a998735e997a18954 = $(`<div id="html_c9c539f9cd5b429a998735e997a18954" style="width: 100.0%; height: 100.0%;">     <b>Milton Keynes</b><br>     Code: KMK<br>     Pop/Site: 11,645<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_9a4f0ed0c6ceb1d18c8c2e8d74b4d61e.setContent(html_c9c539f9cd5b429a998735e997a18954);
+            
+        
+
+        circle_marker_d3f47d0063a2a09d19fad8b31f24c5d6.bindPopup(popup_9a4f0ed0c6ceb1d18c8c2e8d74b4d61e)
+        ;
+
+        
+    
+    
+            var circle_marker_0317a2f2a99cd41cc2c33580286159cc = L.circleMarker(
+                [53.77284892666667, -1.5107397466666668],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.1867846153846155, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_a83fa4ac766536f0bb6faeabeb4ec432 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c2bfb246756165067ccf949c6ae4e8b2 = $(`<div id="html_c2bfb246756165067ccf949c6ae4e8b2" style="width: 100.0%; height: 100.0%;">     <b>Leeds Wakefield</b><br>     Code: BLE<br>     Pop/Site: 10,934<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_a83fa4ac766536f0bb6faeabeb4ec432.setContent(html_c2bfb246756165067ccf949c6ae4e8b2);
+            
+        
+
+        circle_marker_0317a2f2a99cd41cc2c33580286159cc.bindPopup(popup_a83fa4ac766536f0bb6faeabeb4ec432)
+        ;
+
+        
+    
+    
+            var circle_marker_97b69f7e8926c5b707cc9e5536d56911 = L.circleMarker(
+                [52.09310663157894, 1.2535042280701756],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.183225, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_c4f3a1d4a1a67678b78c9dff7e9fd1a8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_aa42156b0c08fa4c567cf5722920fe5f = $(`<div id="html_aa42156b0c08fa4c567cf5722920fe5f" style="width: 100.0%; height: 100.0%;">     <b>East Suffolk</b><br>     Code: DSU<br>     Pop/Site: 10,916<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_c4f3a1d4a1a67678b78c9dff7e9fd1a8.setContent(html_aa42156b0c08fa4c567cf5722920fe5f);
+            
+        
+
+        circle_marker_97b69f7e8926c5b707cc9e5536d56911.bindPopup(popup_c4f3a1d4a1a67678b78c9dff7e9fd1a8)
+        ;
+
+        
+    
+    
+            var circle_marker_aa809de9511e18eaf890ca5904e25f4c = L.circleMarker(
+                [53.12899831958763, -0.35333715463917525],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.143142857142857, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_816d6c0d43732ee6a8bbf0127c7631fa = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_21f2a0b8b6491c95e37418beb85ee37c = $(`<div id="html_21f2a0b8b6491c95e37418beb85ee37c" style="width: 100.0%; height: 100.0%;">     <b>Lincolnshire</b><br>     Code: CLI<br>     Pop/Site: 10,716<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_816d6c0d43732ee6a8bbf0127c7631fa.setContent(html_21f2a0b8b6491c95e37418beb85ee37c);
+            
+        
+
+        circle_marker_aa809de9511e18eaf890ca5904e25f4c.bindPopup(popup_816d6c0d43732ee6a8bbf0127c7631fa)
+        ;
+
+        
+    
+    
+            var circle_marker_ea5962a7fdd27bdfc9ef238388cc50d0 = L.circleMarker(
+                [51.1523075862069, -1.1795291724137933],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.065090909090909, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_4154437244594fbe04658c5afc1cd48c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6f6c7e449356559de89375f0d83ae709 = $(`<div id="html_6f6c7e449356559de89375f0d83ae709" style="width: 100.0%; height: 100.0%;">     <b>North and Mid Hants</b><br>     Code: JBA<br>     Pop/Site: 10,325<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_4154437244594fbe04658c5afc1cd48c.setContent(html_6f6c7e449356559de89375f0d83ae709);
+            
+        
+
+        circle_marker_ea5962a7fdd27bdfc9ef238388cc50d0.bindPopup(popup_4154437244594fbe04658c5afc1cd48c)
+        ;
+
+        
+    
+    
+            var circle_marker_3bc37f1f1c87905ea5365b430bd3a918 = L.circleMarker(
+                [51.29547469902912, -0.5312183446601941],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.04903, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_2cfe7c68654413c6628190beb9a8690f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c32503859abcaeaa4c1bdf2752ec53f3 = $(`<div id="html_c32503859abcaeaa4c1bdf2752ec53f3" style="width: 100.0%; height: 100.0%;">     <b>Guildford (Jarvis)</b><br>     Code: HGU<br>     Pop/Site: 10,245<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_2cfe7c68654413c6628190beb9a8690f.setContent(html_c32503859abcaeaa4c1bdf2752ec53f3);
+            
+        
+
+        circle_marker_3bc37f1f1c87905ea5365b430bd3a918.bindPopup(popup_2cfe7c68654413c6628190beb9a8690f)
+        ;
+
+        
+    
+    
+            var circle_marker_3fd01438ae150129103394454cbab77e = L.circleMarker(
+                [53.579821911290324, -2.6508943951612904],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.046666666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_042535a090d3e6ef2a1faae7956e7b08 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_438509a0feb548ba3c0ad1294e185b51 = $(`<div id="html_438509a0feb548ba3c0ad1294e185b51" style="width: 100.0%; height: 100.0%;">     <b>South Lancs</b><br>     Code: PWI<br>     Pop/Site: 10,233<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_042535a090d3e6ef2a1faae7956e7b08.setContent(html_438509a0feb548ba3c0ad1294e185b51);
+            
+        
+
+        circle_marker_3fd01438ae150129103394454cbab77e.bindPopup(popup_042535a090d3e6ef2a1faae7956e7b08)
+        ;
+
+        
+    
+    
+            var circle_marker_dd83ab958be8fa97d20708b0fdac231f = L.circleMarker(
+                [52.58765328888889, -0.22053544444444442],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.03758, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_1e0c5d21363eb869262cbdbc1312813e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_215dd514bf3c5e75b7bcd13e64140ec4 = $(`<div id="html_215dd514bf3c5e75b7bcd13e64140ec4" style="width: 100.0%; height: 100.0%;">     <b>Peterborough</b><br>     Code: DPT<br>     Pop/Site: 10,188<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_1e0c5d21363eb869262cbdbc1312813e.setContent(html_215dd514bf3c5e75b7bcd13e64140ec4);
+            
+        
+
+        circle_marker_dd83ab958be8fa97d20708b0fdac231f.bindPopup(popup_1e0c5d21363eb869262cbdbc1312813e)
+        ;
+
+        
+    
+    
+            var circle_marker_22f70a3e2b0f5d0df9a3d02e85480a7c = L.circleMarker(
+                [53.479099620553356, -2.214841671936759],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.021677777777778, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_cf3412c0eb2889aac0e24e042c32a2c3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8ebbd4f1b866b9a62f81c63acec5fe43 = $(`<div id="html_8ebbd4f1b866b9a62f81c63acec5fe43" style="width: 100.0%; height: 100.0%;">     <b>Manchester</b><br>     Code: PMA<br>     Pop/Site: 10,108<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_cf3412c0eb2889aac0e24e042c32a2c3.setContent(html_8ebbd4f1b866b9a62f81c63acec5fe43);
+            
+        
+
+        circle_marker_22f70a3e2b0f5d0df9a3d02e85480a7c.bindPopup(popup_cf3412c0eb2889aac0e24e042c32a2c3)
+        ;
+
+        
+    
+    
+            var circle_marker_c98fc031aa10880afc94ba6888d709f5 = L.circleMarker(
+                [52.69529630769231, 0.4392897307692308],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.012366666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_a33eb421e6875477318e3b59e9267776 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_796e99c6eabd2300e7b454017bf6fde7 = $(`<div id="html_796e99c6eabd2300e7b454017bf6fde7" style="width: 100.0%; height: 100.0%;">     <b>King's Lynn</b><br>     Code: DKL<br>     Pop/Site: 10,062<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_a33eb421e6875477318e3b59e9267776.setContent(html_796e99c6eabd2300e7b454017bf6fde7);
+            
+        
+
+        circle_marker_c98fc031aa10880afc94ba6888d709f5.bindPopup(popup_a33eb421e6875477318e3b59e9267776)
+        ;
+
+        
+    
+    
+            var circle_marker_d865789f5b291ba656a5f5aad469dd10 = L.circleMarker(
+                [51.78097090243903, 0.14180048780487806],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.962, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_3f492ca926b359c2ea348330eb2dfc99 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bbf184ddf2cf10028b13157c3c9354d3 = $(`<div id="html_bbf184ddf2cf10028b13157c3c9354d3" style="width: 100.0%; height: 100.0%;">     <b>Epping (W. Essex)</b><br>     Code: FEP<br>     Pop/Site: 9,810<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_3f492ca926b359c2ea348330eb2dfc99.setContent(html_bbf184ddf2cf10028b13157c3c9354d3);
+            
+        
+
+        circle_marker_d865789f5b291ba656a5f5aad469dd10.bindPopup(popup_3f492ca926b359c2ea348330eb2dfc99)
+        ;
+
+        
+    
+    
+            var circle_marker_02104e85026c20c54fe4a69a4f851a90 = L.circleMarker(
+                [51.80493687254902, 0.7528508431372549],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.927733333333333, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_a0e470bb1473626a00ceb7729a2c335d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_8b92360526352aba27b619fcf748b248 = $(`<div id="html_8b92360526352aba27b619fcf748b248" style="width: 100.0%; height: 100.0%;">     <b>Chelmsford & Colchester</b><br>     Code: FCO<br>     Pop/Site: 9,639<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_a0e470bb1473626a00ceb7729a2c335d.setContent(html_8b92360526352aba27b619fcf748b248);
+            
+        
+
+        circle_marker_02104e85026c20c54fe4a69a4f851a90.bindPopup(popup_a0e470bb1473626a00ceb7729a2c335d)
+        ;
+
+        
+    
+    
+            var circle_marker_5b6d7d7a5b72ef324851047621d96761 = L.circleMarker(
+                [51.46559716901408, -1.9055324788732395],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.926876923076923, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_10578d6b9640d6d9ac801f4813b2aa15 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_14d20e547da4c330f588658b9cfc014e = $(`<div id="html_14d20e547da4c330f588658b9cfc014e" style="width: 100.0%; height: 100.0%;">     <b>Wiltshire</b><br>     Code: JSW<br>     Pop/Site: 9,634<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_10578d6b9640d6d9ac801f4813b2aa15.setContent(html_14d20e547da4c330f588658b9cfc014e);
+            
+        
+
+        circle_marker_5b6d7d7a5b72ef324851047621d96761.bindPopup(popup_10578d6b9640d6d9ac801f4813b2aa15)
+        ;
+
+        
+    
+    
+            var circle_marker_0475433842e41424e85db1469e7ea6eb = L.circleMarker(
+                [52.52772948347108, -1.9320936198347107],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.905, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_ac88a3f8755c42dc887751ada4b6d046 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d99a93370a41c38d3d4008f516a441c0 = $(`<div id="html_d99a93370a41c38d3d4008f516a441c0" style="width: 100.0%; height: 100.0%;">     <b>City, Sandwell & Walsall</b><br>     Code: MBD<br>     Pop/Site: 9,525<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_ac88a3f8755c42dc887751ada4b6d046.setContent(html_d99a93370a41c38d3d4008f516a441c0);
+            
+        
+
+        circle_marker_0475433842e41424e85db1469e7ea6eb.bindPopup(popup_ac88a3f8755c42dc887751ada4b6d046)
+        ;
+
+        
+    
+    
+            var circle_marker_d0e369c55272cb82abb653bb8028d0e1 = L.circleMarker(
+                [51.911842120418854, -0.32870316753926704],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.8141359999999995, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_e961ee062c4785ccf1e73971cd94605c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_44bd42b83b5be8f268b4cd002b5e58d2 = $(`<div id="html_44bd42b83b5be8f268b4cd002b5e58d2" style="width: 100.0%; height: 100.0%;">     <b>Beds & Herts</b><br>     Code: ELD<br>     Pop/Site: 9,071<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_e961ee062c4785ccf1e73971cd94605c.setContent(html_44bd42b83b5be8f268b4cd002b5e58d2);
+            
+        
+
+        circle_marker_d0e369c55272cb82abb653bb8028d0e1.bindPopup(popup_e961ee062c4785ccf1e73971cd94605c)
+        ;
+
+        
+    
+    
+            var circle_marker_a68a7e0ab95cccb0a6fcc412a3ca590f = L.circleMarker(
+                [52.25647, 0.661695935483871],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.7224, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_b89b46ede3bfbb084ae29938121e8025 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3fc1b98d1b3b5f30110b501a064ff868 = $(`<div id="html_3fc1b98d1b3b5f30110b501a064ff868" style="width: 100.0%; height: 100.0%;">     <b>West Suffolk</b><br>     Code: DSW<br>     Pop/Site: 8,612<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_b89b46ede3bfbb084ae29938121e8025.setContent(html_3fc1b98d1b3b5f30110b501a064ff868);
+            
+        
+
+        circle_marker_a68a7e0ab95cccb0a6fcc412a3ca590f.bindPopup(popup_b89b46ede3bfbb084ae29938121e8025)
+        ;
+
+        
+    
+    
+            var circle_marker_d55d6293d0c1368389c6f564bdf2e11e = L.circleMarker(
+                [52.21112145652173, -2.2664384021739132],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.693671428571429, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_b5402187d72752064ed3f24d5a4b9c7b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_38bfd2566ba642c9409ff7e36873ad29 = $(`<div id="html_38bfd2566ba642c9409ff7e36873ad29" style="width: 100.0%; height: 100.0%;">     <b>Hereford & Worcester</b><br>     Code: MHW<br>     Pop/Site: 8,468<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_b5402187d72752064ed3f24d5a4b9c7b.setContent(html_38bfd2566ba642c9409ff7e36873ad29);
+            
+        
+
+        circle_marker_d55d6293d0c1368389c6f564bdf2e11e.bindPopup(popup_b5402187d72752064ed3f24d5a4b9c7b)
+        ;
+
+        
+    
+    
+            var circle_marker_4bca844c6bb72b0f1fcef15e1774dafc = L.circleMarker(
+                [53.44878986627907, -2.9364668139534884],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.643933333333333, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_2ad36a153505de7ad167dc750df9e57e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_39d7830af73e1076187065a1103e4b8a = $(`<div id="html_39d7830af73e1076187065a1103e4b8a" style="width: 100.0%; height: 100.0%;">     <b>Liverpool</b><br>     Code: NLI<br>     Pop/Site: 8,220<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_2ad36a153505de7ad167dc750df9e57e.setContent(html_39d7830af73e1076187065a1103e4b8a);
+            
+        
+
+        circle_marker_4bca844c6bb72b0f1fcef15e1774dafc.bindPopup(popup_2ad36a153505de7ad167dc750df9e57e)
+        ;
+
+        
+    
+    
+            var circle_marker_7adefb277c3eebfdabd7a0d6a0f6b5ad = L.circleMarker(
+                [53.721159411347514, -0.3455497659574468],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.594341176470588, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_5a9f95433f6909c3c024dc05062e535a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a937ab601492a95a2ca4cf8483e7242c = $(`<div id="html_a937ab601492a95a2ca4cf8483e7242c" style="width: 100.0%; height: 100.0%;">     <b>Humberside</b><br>     Code: BHL<br>     Pop/Site: 7,972<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_5a9f95433f6909c3c024dc05062e535a.setContent(html_a937ab601492a95a2ca4cf8483e7242c);
+            
+        
+
+        circle_marker_7adefb277c3eebfdabd7a0d6a0f6b5ad.bindPopup(popup_5a9f95433f6909c3c024dc05062e535a)
+        ;
+
+        
+    
+    
+            var circle_marker_b968ccded201ca8e84509677f0a8cc8e = L.circleMarker(
+                [53.7754718255814, -2.357748604651163],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.483779999999999, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_81bab125aec7d2683c3e351c7fe36ebc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ce2ba330910e52b4b22caf6c85cec8ac = $(`<div id="html_ce2ba330910e52b4b22caf6c85cec8ac" style="width: 100.0%; height: 100.0%;">     <b>East Lancashire</b><br>     Code: PLE<br>     Pop/Site: 7,419<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_81bab125aec7d2683c3e351c7fe36ebc.setContent(html_ce2ba330910e52b4b22caf6c85cec8ac);
+            
+        
+
+        circle_marker_b968ccded201ca8e84509677f0a8cc8e.bindPopup(popup_81bab125aec7d2683c3e351c7fe36ebc)
+        ;
+
+        
+    
+    
+            var circle_marker_f8db63da94cf857af2ebe43d952e5b78 = L.circleMarker(
+                [50.75084934951457, -2.1137695922330098],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4463875, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_c32a6e540d67d43a4244420e250378f3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_048cc4096e8c8b2cce596fb3954669f3 = $(`<div id="html_048cc4096e8c8b2cce596fb3954669f3" style="width: 100.0%; height: 100.0%;">     <b>Dorset</b><br>     Code: JDO<br>     Pop/Site: 7,232<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_c32a6e540d67d43a4244420e250378f3.setContent(html_048cc4096e8c8b2cce596fb3954669f3);
+            
+        
+
+        circle_marker_f8db63da94cf857af2ebe43d952e5b78.bindPopup(popup_c32a6e540d67d43a4244420e250378f3)
+        ;
+
+        
+    
+    
+            var circle_marker_18e6e6aae587405dbe97e851b19c3d36 = L.circleMarker(
+                [52.99033304040404, -2.160676878787879],
+                {"bubblingMouseEvents": true, "color": "#ffbb78", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffbb78", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.40295, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_2200c2059e1a41f19f1400692ac8057e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2b9f223a1f31cd1a136a6daadf647e9e = $(`<div id="html_2b9f223a1f31cd1a136a6daadf647e9e" style="width: 100.0%; height: 100.0%;">     <b>North Midlands</b><br>     Code: MST<br>     Pop/Site: 7,015<br>     Cluster: 🟡 Moderate (Average Ratio)     </div>`)[0];
+                popup_2200c2059e1a41f19f1400692ac8057e.setContent(html_2b9f223a1f31cd1a136a6daadf647e9e);
+            
+        
+
+        circle_marker_18e6e6aae587405dbe97e851b19c3d36.bindPopup(popup_2200c2059e1a41f19f1400692ac8057e)
+        ;
+
+        
+    
+    
+            var circle_marker_8c7f59dd57cfd2951317ea09b3f8d1b1 = L.circleMarker(
+                [52.694980484848486, -2.6424749848484845],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.399290909090909, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fc1c217cef90fc12b405b7d8f2030786 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eb6d923ae1b5cd84a64d15dff9c483cd = $(`<div id="html_eb6d923ae1b5cd84a64d15dff9c483cd" style="width: 100.0%; height: 100.0%;">     <b>Shropshire</b><br>     Code: MSH<br>     Pop/Site: 6,996<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_fc1c217cef90fc12b405b7d8f2030786.setContent(html_eb6d923ae1b5cd84a64d15dff9c483cd);
+            
+        
+
+        circle_marker_8c7f59dd57cfd2951317ea09b3f8d1b1.bindPopup(popup_fc1c217cef90fc12b405b7d8f2030786)
+        ;
+
+        
+    
+    
+            var circle_marker_b58bd6df2e180c76b5a446401690ef1e = L.circleMarker(
+                [52.22830918604651, -0.943687953488372],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.37975, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_3cc7dd95a124f47ec65426f398b6c9f1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_29f5901eab3a3b44e217991df30d0141 = $(`<div id="html_29f5901eab3a3b44e217991df30d0141" style="width: 100.0%; height: 100.0%;">     <b>Northampton</b><br>     Code: KNN<br>     Pop/Site: 6,899<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_3cc7dd95a124f47ec65426f398b6c9f1.setContent(html_29f5901eab3a3b44e217991df30d0141);
+            
+        
+
+        circle_marker_b58bd6df2e180c76b5a446401690ef1e.bindPopup(popup_3cc7dd95a124f47ec65426f398b6c9f1)
+        ;
+
+        
+    
+    
+            var circle_marker_0ac48040ec37b51f05f2dd219904d6e0 = L.circleMarker(
+                [52.49810687179487, 1.6833737435897438],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.35175, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fb077eab754defd721505e7f6ef57d1c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_342630e4a9335b83f29a401b5d8927d4 = $(`<div id="html_342630e4a9335b83f29a401b5d8927d4" style="width: 100.0%; height: 100.0%;">     <b>Great Yarmouth and Waveney</b><br>     Code: DGY<br>     Pop/Site: 6,759<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_fb077eab754defd721505e7f6ef57d1c.setContent(html_342630e4a9335b83f29a401b5d8927d4);
+            
+        
+
+        circle_marker_0ac48040ec37b51f05f2dd219904d6e0.bindPopup(popup_fb077eab754defd721505e7f6ef57d1c)
+        ;
+
+        
+    
+    
+            var circle_marker_3bcd6a816422fb813ca242f9d7836f21 = L.circleMarker(
+                [51.44863589285715, -1.0368337321428571],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.315492307692308, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_fa3b21d7d1772712227411bb84a9fc00 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4afd050a2beee3913e1244006d1b78c8 = $(`<div id="html_4afd050a2beee3913e1244006d1b78c8" style="width: 100.0%; height: 100.0%;">     <b>Reading (W. Berkshire)</b><br>     Code: KRG<br>     Pop/Site: 6,577<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_fa3b21d7d1772712227411bb84a9fc00.setContent(html_4afd050a2beee3913e1244006d1b78c8);
+            
+        
+
+        circle_marker_3bcd6a816422fb813ca242f9d7836f21.bindPopup(popup_fa3b21d7d1772712227411bb84a9fc00)
+        ;
+
+        
+    
+    
+            var circle_marker_1c49f0c76dedde6c2202304c72084c0f = L.circleMarker(
+                [50.41437198550725, -4.148790347826087],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.242541666666667, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_dfa34bdfe8810df03b8f03c353e0517c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4c35f79b2a520a030f1cf59d8f7b4c4f = $(`<div id="html_4c35f79b2a520a030f1cf59d8f7b4c4f" style="width: 100.0%; height: 100.0%;">     <b>West Devon (Plymouth)</b><br>     Code: LPL<br>     Pop/Site: 6,213<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_dfa34bdfe8810df03b8f03c353e0517c.setContent(html_4c35f79b2a520a030f1cf59d8f7b4c4f);
+            
+        
+
+        circle_marker_1c49f0c76dedde6c2202304c72084c0f.bindPopup(popup_dfa34bdfe8810df03b8f03c353e0517c)
+        ;
+
+        
+    
+    
+            var circle_marker_7bddce7ee04065e737b501ef6f9416e9 = L.circleMarker(
+                [51.71502358, -0.74005744],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.173107692307692, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_f0e72f679e087ff76de3499b21e0c22d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7b1d0c055cf8bea8b7d6a57c8366419f = $(`<div id="html_7b1d0c055cf8bea8b7d6a57c8366419f" style="width: 100.0%; height: 100.0%;">     <b>Aylesbury & Wycombe</b><br>     Code: KHW<br>     Pop/Site: 5,866<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_f0e72f679e087ff76de3499b21e0c22d.setContent(html_7b1d0c055cf8bea8b7d6a57c8366419f);
+            
+        
+
+        circle_marker_7bddce7ee04065e737b501ef6f9416e9.bindPopup(popup_f0e72f679e087ff76de3499b21e0c22d)
+        ;
+
+        
+    
+    
+            var circle_marker_db7d59cc3a63dd8f21570629162e2a19 = L.circleMarker(
+                [54.16713074893617, -1.1912808765957448],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.144872727272727, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_ac6809ed4ad15c0bd97d440a01a58624 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_888676cb45721c3c9ab3d0e45cf2f48b = $(`<div id="html_888676cb45721c3c9ab3d0e45cf2f48b" style="width: 100.0%; height: 100.0%;">     <b>North Yorkshire</b><br>     Code: BYO<br>     Pop/Site: 5,724<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_ac6809ed4ad15c0bd97d440a01a58624.setContent(html_888676cb45721c3c9ab3d0e45cf2f48b);
+            
+        
+
+        circle_marker_db7d59cc3a63dd8f21570629162e2a19.bindPopup(popup_ac6809ed4ad15c0bd97d440a01a58624)
+        ;
+
+        
+    
+    
+            var circle_marker_b2de327ded8ccbc12b97c4f4dcb2dedc = L.circleMarker(
+                [52.66058256716418, 1.2237586268656717],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.131282352941176, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_6f2b2acc223fa60fe9ebdb3aaef5314f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_06697dafa107818d325cd5db3183ada2 = $(`<div id="html_06697dafa107818d325cd5db3183ada2" style="width: 100.0%; height: 100.0%;">     <b>Norwich</b><br>     Code: DNF<br>     Pop/Site: 5,656<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_6f2b2acc223fa60fe9ebdb3aaef5314f.setContent(html_06697dafa107818d325cd5db3183ada2);
+            
+        
+
+        circle_marker_b2de327ded8ccbc12b97c4f4dcb2dedc.bindPopup(popup_6f2b2acc223fa60fe9ebdb3aaef5314f)
+        ;
+
+        
+    
+    
+            var circle_marker_35601e39ac6db39bc04abb88cd005131 = L.circleMarker(
+                [50.83159860526316, -3.6858680263157892],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.016209090909091, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_b6036f861c0a3fb840e33b51a17ba723 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1df7de02281011f0aa6274268daa1f71 = $(`<div id="html_1df7de02281011f0aa6274268daa1f71" style="width: 100.0%; height: 100.0%;">     <b>North & East Devon</b><br>     Code: LED<br>     Pop/Site: 5,081<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_b6036f861c0a3fb840e33b51a17ba723.setContent(html_1df7de02281011f0aa6274268daa1f71);
+            
+        
+
+        circle_marker_35601e39ac6db39bc04abb88cd005131.bindPopup(popup_b6036f861c0a3fb840e33b51a17ba723)
+        ;
+
+        
+    
+    
+            var circle_marker_bcc0f8d2102626b9ed40e5a3f1cdcb24 = L.circleMarker(
+                [51.0555346056338, -2.9304761126760566],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.970811111111111, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_48f36d42a37197162cf17c4731258f01 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d8aa4a0ee2c9e8118a5d558df6b495bb = $(`<div id="html_d8aa4a0ee2c9e8118a5d558df6b495bb" style="width: 100.0%; height: 100.0%;">     <b>Somerset</b><br>     Code: LSO<br>     Pop/Site: 4,854<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_48f36d42a37197162cf17c4731258f01.setContent(html_d8aa4a0ee2c9e8118a5d558df6b495bb);
+            
+        
+
+        circle_marker_bcc0f8d2102626b9ed40e5a3f1cdcb24.bindPopup(popup_48f36d42a37197162cf17c4731258f01)
+        ;
+
+        
+    
+    
+            var circle_marker_c623a1d59c476cb2d3e64466678de903 = L.circleMarker(
+                [50.48235426470588, -3.5778117647058822],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.784213333333334, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_ff8f389d570e2e5d965b143d2199a182 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ca28b3e7d6ff0a00e03fc141b657728c = $(`<div id="html_ca28b3e7d6ff0a00e03fc141b657728c" style="width: 100.0%; height: 100.0%;">     <b>South Devon</b><br>     Code: LTB<br>     Pop/Site: 3,921<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_ff8f389d570e2e5d965b143d2199a182.setContent(html_ca28b3e7d6ff0a00e03fc141b657728c);
+            
+        
+
+        circle_marker_c623a1d59c476cb2d3e64466678de903.bindPopup(popup_ff8f389d570e2e5d965b143d2199a182)
+        ;
+
+        
+    
+    
+            var circle_marker_2b84aa72626eca86780ef6ebc0b43f8d = L.circleMarker(
+                [51.776148372093026, -1.297296895348837],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2ca02c", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.47443, "stroke": true, "weight": 3}
+            ).addTo(map_303510153e42ac421f6f8cb0627b7eea);
+        
+    
+        var popup_602c5337a2ee69a9308d1e96b8e15ece = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c6ffeae9119ad379a8462849522961ce = $(`<div id="html_c6ffeae9119ad379a8462849522961ce" style="width: 100.0%; height: 100.0%;">     <b>Oxford</b><br>     Code: KOX<br>     Pop/Site: 2,372<br>     Cluster: 🟢 Well-served (Low Ratio)     </div>`)[0];
+                popup_602c5337a2ee69a9308d1e96b8e15ece.setContent(html_c6ffeae9119ad379a8462849522961ce);
+            
+        
+
+        circle_marker_2b84aa72626eca86780ef6ebc0b43f8d.bindPopup(popup_602c5337a2ee69a9308d1e96b8e15ece)
+        ;
+
+        
+    
+</script>
+</html>
