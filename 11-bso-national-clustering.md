@@ -117,7 +117,7 @@ These five offices, Derby especially, represent a national equity failure. Derby
 
 1. **The 64× ratio gap is systemic inequity, not natural variation.** No local explanation suffices. A national resource allocation formula is needed.
 
-2. **Urban concentration is the primary driver.** The worst-served BSOs are all large urban programmes with insufficient site counts, not rural access problems.
+2. **Urban concentration is the primary driver.** The most underserved BSOs are all large urban programmes with insufficient site counts, not rural access problems.
 
 3. **Mobile units are the solution for urban under-served BSOs.** Fixed site expansion in urban London or Derby would be costly and slow. Deploying additional mobile screening units to these five worst-served areas could materially reduce the gap within 12–18 months.
 
