@@ -119,7 +119,7 @@ These five offices, Derby especially, represent a national equity failure. Derby
 
 2. **Urban concentration is the primary driver.** The most underserved BSOs are all large urban programmes with insufficient site counts, not rural access problems.
 
-3. **Mobile units are the solution for urban under-served BSOs.** Fixed site expansion in urban London or Derby would be costly and slow. Deploying additional mobile screening units to these five worst-served areas could materially reduce the gap within 12–18 months.
+3. **Mobile units are the solution for urban underserved BSOs.** Fixed site expansion in urban London or Derby would be costly and slow. Deploying additional mobile screening units to these five worst-served areas could materially reduce the gap within 12–18 months.
 
 4. **Rural and urban BSOs require fundamentally different policy responses.** Clustering reveals that rural BSOs cluster together regardless of ratio, their challenge is access distance, not workload per site. Urban BSOs face the opposite problem: high throughput demand but insufficient sites.
 
